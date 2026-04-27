@@ -1,0 +1,71 @@
+DROP TABLE IF EXISTS Inscripciones, Estudiantes_Minors, Estudiantes, Secciones, Cursos, Profesores, Carreras, Departamentos CASCADE;
+
+CREATE TABLE Departamentos (
+    id_depto VARCHAR(10) PRIMARY KEY,
+    nombre_departamento VARCHAR(100) NOT NULL,
+    facultad VARCHAR(100),
+    edificio_oficina VARCHAR(100),
+    telefono_oficina VARCHAR(50)
+);
+
+CREATE TABLE Carreras (
+    id_carrera VARCHAR(10) PRIMARY KEY,
+    nombre_carrera VARCHAR(100) NOT NULL,
+    id_depto VARCHAR(10) REFERENCES Departamentos(id_depto)
+);
+
+CREATE TABLE Profesores (
+    id_profesor SERIAL PRIMARY KEY,
+    nombre_profesor VARCHAR(100) NOT NULL,
+    id_depto VARCHAR(10) REFERENCES Departamentos(id_depto)
+);
+
+CREATE TABLE Cursos (
+    numero_curso VARCHAR(20) PRIMARY KEY,
+    nombre_curso VARCHAR(150) NOT NULL,
+    descripcion TEXT,
+    horas INTEGER,
+    nivel VARCHAR(50),
+    id_depto VARCHAR(10) REFERENCES Departamentos(id_depto)
+);
+
+CREATE TABLE Secciones (
+    id_seccion VARCHAR(20) PRIMARY KEY,
+    numero_curso VARCHAR(20) REFERENCES Cursos(numero_curso),
+    numero_seccion INTEGER,
+    semestre VARCHAR(20),
+    anio INTEGER,
+    id_profesor INTEGER REFERENCES Profesores(id_profesor)
+);
+
+CREATE TABLE Estudiantes (
+    snum VARCHAR(20) PRIMARY KEY,
+    dni VARCHAR(20) UNIQUE NOT NULL,
+    nombre VARCHAR(100) NOT NULL,
+    apellido_paterno VARCHAR(100),
+    apellido_materno VARCHAR(100),
+    fecha_nac DATE,
+    sexo CHAR(1),
+    clase VARCHAR(50),
+    domicilio_actual VARCHAR(200),
+    ciudad VARCHAR(100),
+    estado VARCHAR(100),
+    cp VARCHAR(20),
+    domicilio_permanente VARCHAR(200),
+    telefono_permanente VARCHAR(50),
+    id_carrera VARCHAR(10) REFERENCES Carreras(id_carrera)
+);
+
+CREATE TABLE Estudiantes_Minors (
+    snum VARCHAR(20) REFERENCES Estudiantes(snum),
+    id_depto VARCHAR(10) REFERENCES Departamentos(id_depto),
+    PRIMARY KEY (snum, id_depto)
+);
+
+CREATE TABLE Inscripciones (
+    snum VARCHAR(20) REFERENCES Estudiantes(snum),
+    id_seccion VARCHAR(20) REFERENCES Secciones(id_seccion),
+    id_grado VARCHAR(20),
+    calificacion_letra VARCHAR(2),
+    PRIMARY KEY (snum, id_seccion)
+);

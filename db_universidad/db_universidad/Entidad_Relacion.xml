@@ -1,0 +1,26 @@
+erDiagram
+    ESTUDIANTE ||--o{ INSCRIPCION : realiza
+    ESTUDIANTE {
+        string snum PK
+        string dni
+        string nombre
+        string apellido
+    }
+    PROFESOR ||--o{ SECCION : imparte
+    PROFESOR {
+        int id_profesor PK
+        string nombre
+    }
+    CURSO ||--o{ SECCION : tiene
+    CURSO {
+        string numero_curso PK
+        string nombre_curso
+    }
+    DEPARTAMENTO ||--o{ CARRERA : ofrece
+    DEPARTAMENTO ||--o{ CURSO : administra
+    DEPARTAMENTO {
+        string id_depto PK
+        string nombre_depto
+    }
+    CARRERA ||--o{ ESTUDIANTE : pertenece
+    SECCION ||--o{ INSCRIPCION : contiene
